@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In / Sign Up</title>
+
+  <!-- Boxicons CDN -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+  <!-- ✅ LINK TO YOUR CSS -->
+
+  <link rel="stylesheet" type="text/css" href="{% static 'css/body.css' %}">
+</head>
+<body>
+  <div id="container" class="container">
+    <!-- FORM SECTION -->
+    <div class="row">
+      <!-- SIGN UP -->
+       <!-- changes -->
+        <!-- SIGN UP -->
+<div class="col align-items-center flex-col sign-up">
+  <div class="form-wrapper align-items-center">
+    <div class="form sign-up">
+      <h1>{{ msg }}</h1>
+      <form method="POST" action="{% url 'register' %}" id="signupForm">
+        {% csrf_token %}
+        <div class="input-group">
+          <i class='bx bxs-user'></i>
+          <input type="text" placeholder="Username" name="username" required>
+          <span class="error-message"></span>
+        </div>
+        <div class="input-group">
+          <i class='bx bx-mail-send'></i>
+          <input type="email" placeholder="Email" name="email" required>
+          <span class="error-message"></span>
+        </div>
+        <div class="input-group">
+          <i class='bx bxs-lock-alt'></i>
+          <input type="password" placeholder="Password" name="password1" required>
+          <span class="error-message"></span>
+        </div>
+        <div class="input-group">
+          <i class='bx bxs-lock-alt'></i>
+          <input type="password" placeholder="Confirm Password" name="password2" required>
+          <span class="error-message"></span>
+        </div>
+        <button type="submit">Sign up</button>
+      </form>
+      <!-- <p>
+        <span>Already have an account?</span>
+        <b onclick="toggle()" class="pointer">Sign in here</b>
+      </p> -->
+    </div>
+  </div>
+</div>
+
+
+      <!-- SIGN IN -->
+      <div class="col align-items-center flex-col sign-in">
+        <div class="form-wrapper align-items-center">
+
+          <div class="form sign-in">
+            <h1>{{msg}}</h1>
+            <form action="{% url 'login' %}" method="post">
+              {% csrf_token %}
+            <div class="input-group">
+              <i class='bx bxs-user'></i>
+              <input type="email" placeholder="Email" name="email">
+            </div>
+            <div class="input-group">
+              <i class='bx bxs-lock-alt'></i>
+              <input type="password" placeholder="Password" name="password">
+            </div>
+            <button type="submit">Sign in</button>
+            </form>
+            <p><b>Forgot password?</b></p>
+            <p>
+              <span>Don't have an account?</span>
+              <b onclick="toggle()" class="pointer">Sign up here</b>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT SECTION -->
+    <div class="row content-row">
+      <div class="col align-items-center flex-col">
+        <div class="text sign-in">
+          <h2>Welcome</h2>
+        </div>
+        <div class="img sign-in"></div>
+      </div>
+      <div class="col align-items-center flex-col">
+        <div class="img sign-up"></div>
+        <div class="text sign-up">
+          <h2>Join with us</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ LINK TO YOUR JS -->
+  <script src="{% static 'js/form.js' %}"></script>
+
+  <!-- changesdone -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const signupForm = document.getElementById('signupForm');
+
+    if (signupForm) {
+      signupForm.addEventListener('submit', function (e) {
+        let isValid = true;
+
+        clearErrors();
+
+        const username = signupForm.querySelector('input[name="username"]');
+        const email = signupForm.querySelector('input[name="email"]');
+        const password1 = signupForm.querySelector('input[name="password1"]');
+        const password2 = signupForm.querySelector('input[name="password2"]');
+
+        const usernamePattern = /^[a-zA-Z0-9_]{3,20}$/;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+        if (!usernamePattern.test(username.value.trim())) {
+          showError(username, 'Username: 3-20 chars, letters/numbers/underscores only');
+          isValid = false;
+        }
+
+        if (!emailPattern.test(email.value.trim())) {
+          showError(email, 'Enter a valid email address');
+          isValid = false;
+        }
+
+        if (!strongPassword.test(password1.value)) {
+          showError(password1, 'Password: Min 8 chars, uppercase, lowercase, number & special char');
+          isValid = false;
+        }
+
+        if (password1.value !== password2.value) {
+          showError(password2, 'Passwords do not match');
+          isValid = false;
+        }
+
+        if (!isValid) e.preventDefault();
+
+        function showError(input, message) {
+          const group = input.parentElement;
+          group.classList.add('error');
+          const errorMsg = group.querySelector('.error-message');
+          errorMsg.innerText = message;
+          errorMsg.style.display = 'block';
+        }
+
+        function clearErrors() {
+          signupForm.querySelectorAll('.input-group').forEach(group => {
+            group.classList.remove('error');
+            group.querySelector('.error-message').style.display = 'none';
+          });
+        }
+      });
+    }
+  });
+</script>
+
+
+  
+
+</body>
+</html>

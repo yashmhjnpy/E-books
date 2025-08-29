@@ -1,0 +1,74 @@
+<!-- <!-- 
+{% block content %}
+<section class="cart-section py-5 my-5">
+    <div class="container">
+        <h2 class="section-title text-center">Your Cart</h2>
+        <div class="row">
+            {% if cart %}
+                {% for key, item in cart.items %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="{{ item.image }}" class="card-img-top" alt="{{ item.title }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ item.title }}</h5>
+                                <p class="card-text">Author: {{ item.author }}</p>
+                                <p class="card-text">Price: ₹{{ item.price }}</p>
+                                <p class="card-text">Quantity: {{ item.quantity }}</p>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <a href="#" class="btn btn-outline-primary">Add to Wishlist</a>
+                                    <a href="#" class="btn btn-success">Buy Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                <div class="col-12 text-end mt-4">
+                    <h4>Total: ₹{{ total }}</h4>
+                </div>
+            {% else %}
+                <div class="col-12 text-center">
+                    <p>Your cart is empty.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %} -->
+
+ <p class="total">Grand Total: ₹{{ total_price }}</p>
+Total Amount: ₹{{ cart_items|map:'total_price'|sum }}
+
+
+# def add_to_cart(request, book_id):
+#     book = get_object_or_404(Book, id=book_id)
+#     cart = request.session.get('cart', {})
+
+#     if str(book_id) in cart:
+#         cart[str(book_id)]['quantity'] += 1
+#     else:
+#         cart[str(book_id)] = {
+#             'title': book.title,
+#             'price': str(book.price),
+#             'quantity': 1
+#         }
+
+#     request.session['cart'] = cart
+#     return redirect('index')
+
+
+# def cart_page(request):
+#     cart = request.session.get('cart', {})
+#     cart_items = []
+#     total = 0
+
+#     for item in cart.values():
+#         total += item['quantity'] * float(item['price'])
+#         cart_items.append(item)
+
+#     return render(request, 'cart.html', {'cart_items': cart_items, 'total': total})
+
+
+
+ <!-- <a href="{% url 'add_to_cart' 'book' book.id %}">
+								<button class="add-to-cart-btn" data-type="{{ book.type }}" data-id="{{ book.id }}" data-product-tile="add-to-cart">Add to Cart</button>
+									 </a> --> 

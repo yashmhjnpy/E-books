@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      max-width: 800px;
+      margin: 60px auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #0d6efd;
+      margin: 20px auto;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+    }
+
+    .form-label {
+      font-weight: 600;
+    }
+
+    .btn-animated {
+      background-color: #0d6efd;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      color: white;
+      width: 100%;
+    }
+
+    .btn-animated:hover {
+      background-color: #0b5ed7;
+      transform: scale(1.05);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h2 {
+      font-weight: bold;
+      font-size: 32px;
+    }
+
+    .floating-box {
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      background-color: rgba(13, 110, 253, 0.1);
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      z-index: -1;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="profile-card">
+      <div class="floating-box"></div>
+      <div class="header">
+        <h2><i class="fa-solid fa-user"></i> User Profile</h2>
+        {% if u.profile_image %}
+        <img src="{{ u.profile_image.url }}" alt="Profile Image" class="profile-img">
+        {% endif %}
+      </div>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="full_name" class="form-control" value="{{ u.full_name|default:'' }}">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" name="phone" class="form-control" value="{{ u.phone|default:'' }}">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email (Read-only)</label>
+            <input type="email" class="form-control" value="{{ u.email }}" readonly>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Profile Image</label>
+            <input type="file" name="profile_image" class="form-control">
+          </div>
+
+          <div class="col-12 mb-3">
+            <label class="form-label">Bio</label>
+            <textarea name="bio" rows="4" class="form-control">{{ u.bio|default:'' }}</textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-animated">Save Changes <i class="fa-solid fa-check"></i></button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

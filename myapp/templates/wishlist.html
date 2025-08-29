@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Wishlist</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8e7e9, #e0f7fa);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 36px;
+            animation: fadeIn 1s ease;
+        }
+
+        .wishlist-container {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .wishlist-item {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .wishlist-item img {
+            width: 150px;
+            object-fit: cover;
+            border-right: 1px solid #eee;
+            animation: imagePop 0.5s ease forwards;
+        }
+
+        .wishlist-item-details {
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .wishlist-item-details h3 {
+            margin: 0;
+            color: #333;
+            font-size: 22px;
+        }
+
+        .wishlist-item-details p {
+            margin: 5px 0 15px;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .wishlist-item-details a {
+            padding: 8px 15px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            width: fit-content;
+            transition: background 0.3s ease;
+        }
+
+        .wishlist-item-details a:hover {
+            background: linear-gradient(to right, #ff4b2b, #ff416c);
+        }
+
+        .empty-message {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 22px;
+            color: #888;
+            animation: fadeIn 1s ease;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            color: #d32f2f;
+            text-decoration: none;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes imagePop {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Your Wishlist ❤️</h1>
+
+    {% if wishlist %}
+    <div class="wishlist-container">
+        {% for item in wishlist %}
+            <div class="wishlist-item">
+                <img src="{{ item.image }}" alt="{{ item.title }}">
+                <div class="wishlist-item-details">
+                    <h3>{{ item.title }}</h3>
+                    <p>Author: {{ item.author }}</p>
+   <a href="{% url 'remove_from_wishlist' item.id %}" class="remove-btn">Remove</a>
+
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="empty-message">Your wishlist is empty. Go and explore some books!</p>
+    {% endif %}
+
+    <a href="{% url 'index' %}" class="back-home">← Back to Home</a>
+
+</body>
+</html>

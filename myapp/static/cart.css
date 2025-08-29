@@ -1,0 +1,142 @@
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  margin: 0;
+  padding: 20px;
+}
+
+.cart-container {
+  max-width: 900px;
+  background: #fff;
+  padding: 20px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.cart-item {
+  display: flex;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.item-image {
+  position: relative;
+}
+
+.item-image img {
+  width: 120px;
+  border-radius: 5px;
+}
+
+.discount-badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background: red;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.item-details {
+  margin-left: 20px;
+  flex: 1;
+}
+
+.author a {
+  color: #0077cc;
+  text-decoration: none;
+}
+
+.price {
+  color: red;
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: gray;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.quantity-control button {
+  padding: 5px 10px;
+  font-size: 16px;
+}
+
+.quantity-control input {
+  width: 40px;
+  text-align: center;
+  margin: 0 5px;
+  font-size: 16px;
+}
+
+.total-price {
+  color: red;
+  margin: 10px 0;
+}
+
+.buttons {
+  margin-top: 10px;
+}
+
+.buttons button {
+  padding: 8px 12px;
+  margin-right: 10px;
+  border: 1px solid red;
+  background-color: white;
+  color: red;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.buttons .wishlist {
+  background-color: red;
+  color: white;
+}
+
+.summary {
+  border-top: 1px solid #ccc;
+  padding-top: 15px;
+  margin-top: 10px;
+}
+
+.shipping {
+  color: green;
+  margin-top: 5px;
+}
+
+.order-summary {
+  text-align: right;
+  margin-top: 20px;
+}
+
+.buy-button {
+  padding: 10px 25px;
+  background-color: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+  border-radius: 2px;
+}

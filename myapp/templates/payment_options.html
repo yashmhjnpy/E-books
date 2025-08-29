@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose Payment Method</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f6f9fc, #eef3f7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .payment-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 650px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .payment-container:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #2c3e50;
+      font-weight: 600;
+      font-size: 26px;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .option {
+      border: 2px solid #e0e6ed;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+    }
+
+    .option input {
+      display: none;
+    }
+
+    .option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #2c3e50;
+    }
+
+    .option label span {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* On hover */
+    .option:hover {
+      border-color: #3498db;
+      background: #f0f7ff;
+    }
+
+    /* When checked */
+    .option input:checked + label {
+      border: 2px solid #3498db;
+      background: #eaf5ff;
+      border-radius: 12px;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      background: #3498db;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #2980b9;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <h2>💳 Select Payment Method</h2>
+
+    <form method="POST" action="{% url 'process_payment' %}">
+      {% csrf_token %}
+      <div class="payment-options">
+
+        <div class="option">
+          <input type="radio" id="cod" name="payment_method" value="COD" required>
+          <label for="cod">
+            <span>🚚</span>
+            Cash on Delivery
+          </label>
+        </div>
+
+        <div class="option">
+          <input type="radio" id="razorpay" name="payment_method" value="RAZORPAY">
+          <label for="razorpay">
+            <span>⚡</span>
+            Pay with Razorpay
+          </label>
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn">Proceed</button>
+    </form>
+  </div>
+</body>
+</html>

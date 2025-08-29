@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Summary</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f9fc;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      background: #2c3e50;
+      padding: 25px 0;
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 40px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section h3 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      color: #2c3e50;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 12px;
+    }
+
+    /* Address */
+    .address-box {
+      background: #f9fafc;
+      border: 1px solid #eee;
+      padding: 20px;
+      border-radius: 10px;
+      line-height: 1.6;
+    }
+
+    .address-box p {
+      margin: 6px 0;
+      font-size: 16px;
+      color: #444;
+    }
+
+    /* Cart Items */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 20px 0;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-details h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .item-details p {
+      margin: 4px 0;
+      font-size: 15px;
+      color: #555;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #27ae60;
+      font-size: 15px;
+    }
+
+    /* Grand Total */
+    .total {
+      text-align: right;
+      font-size: 22px;
+      font-weight: 600;
+      margin-top: 30px;
+      color: #e74c3c;
+    }
+
+    /* Proceed button */
+    .proceed-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 40px;
+      padding: 18px;
+      background: #2c3e50;
+      color: white;
+      font-size: 18px;
+      font-weight: 500;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .proceed-btn:hover {
+      background: #1a242f;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cart-item img {
+        width: 80px;
+      }
+      .item-details h4 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>🛒 Order Summary</header>
+
+  <div class="container">
+
+    <!-- Address Section -->
+    <div class="section">
+      <h3>Delivery Address</h3>
+      {% if address %}
+      <div class="address-box">
+        <p><strong>Name:</strong>{{ address.full_name }}</p>
+        <p><strong>Address:</strong>{{ address.building }}, {{ address.address_line }}</p>
+        <p>{{ address.city }}, {{ address.state }} - {{ address.postal_code }}</p>
+        <p>{{ address.country }}</p>
+        <p><strong>Email:</strong> {{ address.email }}</p>
+        <p><strong>Phone:</strong> {{ address.alternate_phone }}</p>
+      </div>
+      {% else %}
+        <p>No address found. <a href="">Add Address</a></p>
+      {% endif %}
+    </div>
+
+    <!-- Cart Section -->
+    <div class="section">
+      <h3>Your Cart</h3>
+      {% for item in cart_items %}
+      <div class="cart-item">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+        <div class="item-details">
+          <h4>{{ item.title }}</h4>
+          <p><strong>Author:</strong> {{ item.author }}</p>
+          <p><strong>Quantity:</strong> {{ item.quantity }}</p>
+          <p><strong>Price:</strong> ₹{{ item.price }}</p>
+          <p class="price">Subtotal: ₹{{ item.total_price }}</p>
+        </div>
+      </div>
+      {% empty %}
+        <p>No items in your cart.</p>
+      {% endfor %}
+
+      <p class="total">Grand Total: ₹{{ total_price }}</p>
+    </div>
+
+    <!-- Proceed Button -->
+   <a href="{% url 'payment_options' %}" class="proceed-btn">💳 Proceed to Payment</a>
+
+  </div>
+</body>
+</html>

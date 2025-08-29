@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Success</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f9f9f9, #e6f7ff);
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin-top: 80px;
+      background: white;
+      display: inline-block;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+    h2 {
+      font-size: 28px;
+      color: #28a745;
+      margin-bottom: 15px;
+      animation: bounce 1s infinite alternate;
+    }
+    p {
+      font-size: 18px;
+      color: #444;
+      margin: 8px 0;
+    }
+    .emoji {
+      font-size: 60px;
+      animation: pop 1s infinite alternate;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #218838;
+      transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="emoji">🎉</div>
+    <h2>{{ message }}</h2>
+    <p>Thank you for shopping with us 🛍️</p>
+    <p><strong>Payment Method:</strong> {{ method }}</p>
+    <a href="/" class="btn">Continue Shopping</a>
+  </div>
+</body>
+</html>
